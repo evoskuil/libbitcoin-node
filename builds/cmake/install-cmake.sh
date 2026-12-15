@@ -733,6 +733,10 @@ main()
         source_github "${libbitcoin_node_OWNER}" "libbitcoin-node" "${libbitcoin_node_TAG}"
         local SAVE_CPPFLAGS="${CPPFLAGS}"
         export CPPFLAGS="${CPPFLAGS} ${libbitcoin_node_FLAGS[@]}"
+        local SAVE_CFLAGS="${CFLAGS}"
+        local SAVE_CXXFLAGS="${CXXFLAGS}"
+        export CFLAGS="${CFLAGS} ${PROJECT_FLAGS}"
+        export CXXFLAGS="${CXXFLAGS} ${PROJECT_FLAGS}"
         build_cmake "libbitcoin-node" "builds/cmake" "." "${PARALLEL}" "${libbitcoin_node_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
         if ! [[ "${BUILD_SKIP_TESTS}" == "yes" || "${BUILD_SKIP_TEST_RUN}" == "yes" ]]; then
             test_cmake "libbitcoin-node" "." "${PARALLEL}"
@@ -742,6 +746,8 @@ main()
             clean_cmake "libbitcoin-node" "."
         fi
         export CPPFLAGS="${SAVE_CPPFLAGS}"
+        export CFLAGS="${SAVE_CFLAGS}"
+        export CXXFLAGS="${SAVE_CXXFLAGS}"
     fi
 
     msg_success "Completed successfully."

@@ -521,8 +521,9 @@ jobs:
     env:
       CC: '${{ matrix.cc }}'
       CXX: '${{ matrix.cxx }}'
-      CFLAGS: '${{ matrix.flags }}'
-      CXXFLAGS: '${{ matrix.flags }}'
+      CFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      CXXFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      PROJECT_FLAGS: "${{ matrix.coverage == 'lcov' && matrix.flags || '' }}"
       QEMU_LD_PREFIX: "${{ matrix.host && format('/usr/{0}', matrix.host) || '' }}"
 
     steps:
@@ -810,8 +811,9 @@ jobs:
     env:
       CC: '${{ matrix.cc }}'
       CXX: '${{ matrix.cxx }}'
-      CFLAGS: '${{ matrix.flags }}'
-      CXXFLAGS: '${{ matrix.flags }}'
+      CFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      CXXFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      PROJECT_FLAGS: "${{ matrix.coverage == 'lcov' && matrix.flags || '' }}"
 
     steps:
       - name: Prepare toolchain [alpine]
@@ -1295,8 +1297,9 @@ jobs:
     env:
       CC: '${{ matrix.cc }}'
       CXX: '${{ matrix.cxx }}'
-      CFLAGS: '${{ matrix.flags }}'
-      CXXFLAGS: '${{ matrix.flags }}'
+      CFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      CXXFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      PROJECT_FLAGS: "${{ matrix.coverage == 'lcov' && matrix.flags || '' }}"
 
     steps:
 
@@ -1779,8 +1782,9 @@ jobs:
     env:
       CC: '${{ matrix.cc }}'
       CXX: '${{ matrix.cxx }}'
-      CFLAGS: '${{ matrix.flags }}'
-      CXXFLAGS: '${{ matrix.flags }}'
+      CFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      CXXFLAGS: "${{ matrix.coverage != 'lcov' && matrix.flags || '' }}"
+      PROJECT_FLAGS: "${{ matrix.coverage == 'lcov' && matrix.flags || '' }}"
 
     steps:
 
