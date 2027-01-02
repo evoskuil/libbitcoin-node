@@ -85,6 +85,7 @@ public:
         std::optional<uint64_t> disk_free{};
         std::optional<uint64_t> disk_read{};
         std::optional<uint64_t> disk_written{};
+        bool locked{};
         bool fault{};
         bool full{};
     };

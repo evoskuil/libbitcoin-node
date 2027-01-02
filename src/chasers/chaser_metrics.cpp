@@ -417,6 +417,7 @@ chaser_metrics::store_state chaser_metrics::collect_store() const NOEXCEPT
         .archive_body = query.archive_body_size(),
         .pool = ceilinged_add(query.pool_size(), indexes),
         .space_required = query.get_space(),
+        .locked = query.is_fault_locked(),
         .fault = query.is_fault(),
         .full = query.is_full()
     };
