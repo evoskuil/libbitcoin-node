@@ -715,6 +715,20 @@ BC_AUTO_TEST_CASE(full_node__collect_metrics__started_without_peers__snapshot_re
     BC_REQUIRE(collect->services.empty());
 }
 
+BC_AUTO_TEST_CASE(full_node__collect_metrics__node_fault__locked_without_store_fault)
+{
+    BC_REQUIRE(initialize());
+    BC_REQUIRE(!start());
+    const auto [before_ec, before] = collected();
+    node_.fault(error::orphan_header);
+    const auto [after_ec, after] = collected();
+    BC_REQUIRE(!before_ec);
+    BC_REQUIRE(!after_ec);
+    BC_REQUIRE(!before->store.locked);
+    BC_REQUIRE(after->store.locked);
+    BC_REQUIRE(!after->store.fault);
+}
+
 BC_AUTO_TEST_CASE(full_node__get_snapshots__unretained_number__null)
 {
     BC_REQUIRE(initialize());
