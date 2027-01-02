@@ -100,6 +100,7 @@ code configuration::initialize() NOEXCEPT
         outbound_relay_slots());
 
     bitcoin.initialize();
+    database.currency_window_minutes = node.currency_window_minutes;
     database.initialize(bitcoin, node.limited_blocks, node.provide_filters,
         node.require_witness, node.silent_start_height);
     return network.initialize();
